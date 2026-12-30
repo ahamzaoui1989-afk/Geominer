@@ -22,7 +22,13 @@ jobs:
           python3 -c "p='android/app/src/main/AndroidManifest.xml';s=open(p).read();s=s.replace('</manifest>','<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"/><uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\"/><uses-permission android:name=\"android.permission.INTERNET\"/></manifest>');open(p,'w').write(s)"
       - run: flutter pub get
       - run: flutter build apk --release
+      - name: Find APK
+        run: |
+          find . -name "*.apk" -print
+          cp $(find . -name "*.apk" | head -1) GeoMiner.apk
+          ls -lh GeoMiner.apk
       - uses: actions/upload-artifact@v4
         with:
           name: GeoMiner-APK
-          path: build/app/outputs/flutter-apk/app-release.v4
+          path: GeoMiner.apk
+          if-no-files-found: error
